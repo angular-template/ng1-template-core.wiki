@@ -7,6 +7,44 @@ bower install --save ng1-template-core
 typings install
 ```
 
+## 1.0.0-beta029
+This version adds some more features on top of those added in 1.0.0-beta026.
+
+A new decorator `@route.multiple` has been added that allows multiple route parameters and query string values to mapped to a single object-literal property on a page component.
+
+So, assuming you have a page component with the following `@Component` decorator:
+```typescript
+@Component({
+    selector: 'orders'
+}, {
+    path: '/orders/:customerId?page-size?sort',
+    parent: 'my-layout'
+})
+```
+
+You can map the `customerId` parameter and the `page-size` and `sort` query strings to a single property as follows:
+```typescript
+export class MyComponent implements ng.IComponentController {
+    @route.multiple({
+        customerId: 'string',
+        '?page-size': 'int',
+        '?sort': 'boolean'
+    })
+    public customerId: {
+        customerId: string;
+        pageSize: number;
+        sort: boolean;
+    };
+}
+```
+
+* You can decorate multiple properties with `@route.multiple` decorators with different combinations of route parameters and query strings.
+* When specifying query strings in the `@route.multiple` decorator, prefix each query string name with '?' to indicate it is a query string.
+* Allowed data types are `string`, `int`, `float` and `boolean`.
+
+### Impact on existing code
+There is no impact. If you are already using the `@route.param` and `@route.query` decorators, you can choose to refactor them to use `@route.multiple` if it makes sense for your scenarios.
+
 ## 1.0.0-beta026
 This version adds 2 new decorators that map route parameters and query string values to properties on the page component.
 
