@@ -23,7 +23,7 @@ So, assuming you have a page component with the following `@Component` decorator
 Prior to this version, you would write code like this to read the `customerId` parameter and `page-size` and `sort` query strings:
 ```typescript
 export class MyComponent implements ng.IComponentController {
-    @resolver(['stateParams'])
+    @resolver(['$stateParams'])
     public resolveCustomerId($stateParams: ng.ui.IStateParamService): string {
         return $stateParams['customerId'];
     }
