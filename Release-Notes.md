@@ -1,5 +1,3 @@
-# Release Notes
-
 ## Installation
 ```sh
 bower uninstall --save ng1-template-core
