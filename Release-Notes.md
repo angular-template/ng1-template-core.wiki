@@ -7,6 +7,18 @@ bower install --save ng1-template-core
 typings install
 ```
 
+## 1.0.0
+First stable version.
+
+This version updates the layout registration decorator `@Layout` to use a convention-based default template URL.
+
+If the layout name is of the form `<name>-layout`, then the default template URL will be `layouts/<name>/<name>.html`.
+For all other names, the default template URL will be `layouts/<full name>/<full name>.html`.
+
+### Impact on existing code
+There is no impact on existing code.
+If you are following the conventions mentioned above, then you can choose to skip the template URL when declaring layouts.
+
 ## 1.0.0-beta029
 This version adds some more features on top of those added in 1.0.0-beta026.
 
