@@ -5,6 +5,14 @@ bower install --save ng1-template-core
 typings install
 ```
 
+## 1.1.0
+Added support for the `@Page` decorator to support routed components.
+
+> Note: This update needs to be used in conjuction with the [1.4.0 update](https://github.com/angular-template/ng1-template-gulp/wiki/Release-Notes#140) of the `ng1-template-gulp` package.
+
+### Impact on existing code
+*This is a breaking change*. This update will break all existing components that specify a route. To fix, simply change the decorator names from `@Component` to `@Page`. Non-routed components do not require any changes.
+
 ## 1.0.0
 First stable version.
 
