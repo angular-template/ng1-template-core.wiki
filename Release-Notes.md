@@ -5,10 +5,47 @@ bower install --save ng1-template-core
 typings install
 ```
 
+## 1.2.0
+
+### Route path is optional
+When defining a routed component using the `@Page` decorator, the route path is now optional. If not specified, it defaults to use the same path as that specified in the `templateUrl`.
+
+For example, if the `templateUrl` value is:
+```typescript
+templateUrl: 'dashboard/customers/premium/premium.html'
+```
+
+the route path is calculated from the directory portion of the `templateUrl` value:
+```typescript
+path: '/dashboard/customers/premium'
+```
+
+### `templateUrl` property can specify placeholders
+When declaring a component using the `@Page` or `@Component` decorators, the `templateUrl` property can contain placeholder values that will be replaced at runtime.
+
+Placeholders are specified in the form `<% placeholder %>`.
+
+|Placeholder|Replaced with|
+|-----------|-------------|
+|default|[selector name]/[selector name].html|
+|name|Selector name|
+|camelCaseName|Selector name in camel-case|
+|kebabCaseName|Selector name in kebab-case|
+
+For example, the following component declaration:
+```typescript
+@Component({
+    selector: 'header-band',
+    templateUrl: 'components/general/<% default %>'
+})
+```
+
+will assign the `templateUrl` value as `components/general/header-band/header-band.html`.
+
 ## 1.1.0
 Added support for the `@Page` decorator to support routed components.
 
-> Note: This update needs to be used in conjuction with the [1.4.0 update](https://github.com/angular-template/ng1-template-gulp/wiki/Release-Notes#140) of the `ng1-template-gulp` package.
+> Note: This update needs to be used in conjunction with the [1.4.0 update](https://github.com/angular-template/ng1-template-gulp/wiki/Release-Notes#140) of the `ng1-template-gulp` package.
 
 ### Impact on existing code
 *This is a breaking change*. This update will break all existing components that specify a route. To fix, simply change the decorator names from `@Component` to `@Page`. Non-routed components do not require any changes.
